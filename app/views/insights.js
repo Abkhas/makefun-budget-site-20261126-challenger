@@ -15,7 +15,7 @@ export function renderInsights() {
   const catLabel = (id) => (store.categories.find((c) => c.id === id) || {}).label || id;
 
   return `
-  <header class="page-head">
+  <header class="page-head page-head-tight">
     <h1>History &amp; insights</h1>
     <p>Six months of the household's budget, kept in full. November runs ${money(over)} over plan — winter coats and early holiday gifts, not a broken budget.</p>
   </header>
@@ -29,7 +29,7 @@ export function renderInsights() {
     <div class="total-cell"><span class="total-num">${t.months}</span><span class="total-label">months of history</span></div>
   </section>
 
-  <div class="grid-2">
+  <div class="grid-2 insights-grid">
     <section class="card">
       <h2>Budget vs actual · Jun – Nov 2026</h2>
       ${planVsActual(history)}
@@ -43,7 +43,7 @@ export function renderInsights() {
     </section>
   </div>
 
-  <section class="card">
+  <section class="card trend-card">
     <h2>Per-item trend — this month vs the 6-month average</h2>
     <table class="ledger-table">
       <thead><tr><th>Category</th><th class="num">6-mo average</th><th class="num">November so far</th><th class="num">Difference</th><th>Reading</th></tr></thead>

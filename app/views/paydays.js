@@ -21,12 +21,12 @@ export function renderPaydays() {
     .sort((a, b) => (a.date < b.date ? -1 : 1))[0];
 
   return `
-  <header class="page-head">
+  <header class="page-head page-head-tight">
     <h1>Paydays &amp; income</h1>
     <p>Two incomes, two rhythms. Mara is paid every other Friday, Sam on the 1st — the budget runs on paydays, not on the calendar month, so every bill is measured per paycheck.</p>
   </header>
 
-  <div class="grid-2">
+  <div class="grid-2 paydays-grid">
     ${store.incomeSources
       .map(
         (src) => `
@@ -42,7 +42,7 @@ export function renderPaydays() {
       .join('')}
   </div>
 
-  <section class="card">
+  <section class="card paycheck-card">
     <h2>Every paycheck landing in November 2026</h2>
     <p class="card-sub">${novemberPaychecks.length} paychecks · ${money(novemberTotal)} total November income</p>
     <table class="ledger-table">
@@ -63,7 +63,7 @@ export function renderPaydays() {
     <p class="card-note">Next payday: <strong>${nextPayday.src.person}, ${weekdayDate(nextPayday.date)} — ${money(nextPayday.src.netPerPaycheck)}</strong>. The current pay period (${h.period.label}) holds ${money(store.periodIncome())}: Mara's Nov 20 check plus Sam's Dec 1 check.</p>
   </section>
 
-  <section class="card">
+  <section class="card variable-card">
     <h2>Variable income — what we plan around</h2>
     <ul class="plain-list">
       <li><strong>Overtime (Mara):</strong> December shifts add about $180 per check. We never budget it until the check lands — it goes straight to the emergency fund.</li>
